@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для самой особенной ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff7f5;
+    background: radial-gradient(circle at 20% 15%, #75415f, transparent 38%),
+                radial-gradient(circle at 85% 85%, #533d79, transparent 40%),
+                linear-gradient(145deg, #21172f, #351d39 55%, #1e203b);
+  }
+  .glow { position: fixed; width: 260px; height: 260px; border-radius: 50%;
+    background: #ff8eae; filter: blur(110px); opacity: .2; top: 10%; left: 10%; }
+  .card {
+    position: relative; width: min(100%, 490px); padding: 42px 30px 32px;
+    text-align: center; border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px; background: rgba(255,255,255,.09);
+    box-shadow: 0 24px 80px rgba(0,0,0,.35); backdrop-filter: blur(15px);
+  }
+  .top { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: #ffd2df; }
+  .heart { font-size: 48px; margin: 20px 0 8px; animation: pulse 1.8s infinite; }
+  h1 { margin: 8px 0 12px; font: 400 clamp(30px, 7vw, 42px)/1.15 Georgia, serif; }
+  .sub { color: #e9dce7; line-height: 1.65; margin: 0 auto 28px; max-width: 340px; }
+  .quote {
+    min-height: 116px; display: grid; place-items: center; padding: 20px;
+    margin: 0 0 22px; border-radius: 20px; background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.12);
+    font: 400 23px/1.45 Georgia, serif; color: #fff3e9;
+    transition: opacity .2s, transform .2s;
+  }
+  .quote.change { animation: pop .35s ease; }
+  button {
+    width: 100%; border: 0; border-radius: 999px; padding: 15px 20px;
+    background: linear-gradient(110deg, #ffd1df, #f4b8ca);
+    color: #49283c; font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2); transition: transform .2s;
+  }
+  button:hover { transform: translateY(-2px); }
+  .small { margin-top: 12px; background: transparent; color: #f6dce8;
+    border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+  .footer { margin-top: 24px; font-size: 12px; color: #cbb9cc; }
+  @keyframes pulse { 50% { transform: scale(1.13); } }
+  @keyframes pop { from { opacity: .25; transform: translateY(7px) scale(.98); } to { opacity: 1; transform: none; } }
+  .spark { position: fixed; color: #ffe2eb; opacity: .65; animation: drift 8s ease-in-out infinite; pointer-events: none; }
+  @keyframes drift { 50% { transform: translateY(-22px) rotate(18deg); } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="spark" style="top:12%;left:12%;font-size:22px">✦</div>
+<div class="spark" style="top:20%;right:13%;font-size:16px;animation-delay:-2s">♡</div>
+<div class="spark" style="bottom:15%;left:17%;font-size:18px;animation-delay:-4s">✧</div>
+<div class="spark" style="bottom:12%;right:14%;font-size:24px;animation-delay:-1s">✦</div>
+<main class="card">
+  <div class="top">маленькая программа · большая симпатия</div>
+  <div class="heart">💗</div>
+  <h1>Для самой особенной</h1>
+  <p class="sub">Здесь спрятаны приятные слова. Открывай новое — их для тебя много.</p>
+  <div class="quote" id="quote" aria-live="polite">Ты — моё любимое совпадение во всей этой вселенной ✨</div>
+  <button id="next">Ещё один комплимент 💌</button>
+  <button class="small" id="copy">Скопировать комплимент</button>
+  <div class="footer">Сделано с теплом ❤️</div>
+</main>
+<script>
+const compliments = [
+  "У тебя улыбка, от которой становится теплее даже в самый холодный день ☀️",
+  "Ты — моё любимое совпадение во всей этой вселенной ✨",
+  "С тобой даже обычный день становится особенным 💞",
+  "В тебе есть что-то такое, чего нет больше ни у кого 🌷",
+  "Если бы красоту можно было измерить, цифр бы не хватило 💫",
+  "Ты умеешь делать мир вокруг чуточку добрее ❤️",
+  "Мне нравится тысяча мелочей в тебе — и каждый день я нахожу новую",
+  "Твоя улыбка — мой маленький источник счастья 😊",
+  "Ты прекрасна не только внешне, но и тем, какая ты внутри 🌸",
+  "Из всех чудес этого мира я рад, что встретил именно тебя 💗",
+  "Ты заслуживаешь всего самого нежного, доброго и прекрасного 🎀",
+  "Даже звёзды меркнут, когда ты улыбаешься ⭐"
+];
+let last = 1;
+const quote = document.getElementById("quote");
+document.getElementById("next").addEventListener("click", () => {
+  let next;
+  do { next = Math.floor(Math.random() * compliments.length); } while (next === last);
+  last = next;
+  quote.classList.remove("change");
+  void quote.offsetWidth;
+  quote.textContent = compliments[next];
+  quote.classList.add("change");
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const btn = document.getElementById("copy");
+  try {
+    await navigator.clipboard.writeText(quote.textContent);
+    btn.textContent = "Скопировано ❤️";
+  } catch {
+    btn.textContent = "Выдели текст и скопируй вручную";
+  }
+  setTimeout(() => btn.textContent = "Скопировать комплимент", 1800);
+});
+</script>
+</body>
+</html>
